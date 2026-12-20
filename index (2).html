@@ -1,0 +1,626 @@
+<title>CV Facile</title>
+<meta name="claude:search" content="Site pour créer son CV pas à pas : formulaire guidé avec conseils, photo, sept modèles (étudiant, premier emploi, professionnel, classique, moderne, créatif, simple), huit langues et aperçu en direct. Le téléchargement du PDF se débloque avec un code reçu après paiement Mobile Money. Aussi connu comme créateur de CV ou générateur de curriculum vitae.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' rx='52' fill='%230a7a47'/%3E%3Cg transform='translate(120 100) scale(.62) translate(-190 -85)' fill='none' stroke='%23fff' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M42 36V128H96'/%3E%3Cpath d='M132 62V128'/%3E%3Cpath d='M238 68A40 40 0 1 0 238 122'/%3E%3Cpath d='M332 64C322 40 280 40 280 68C280 98 334 88 334 116C334 142 290 142 276 118'/%3E%3C/g%3E%3Ccircle cx='120' cy='51' r='9' fill='%23f97316'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+/* Layout: en-tête avec outils d'accessibilité, deux colonnes (formulaire guidé / CV en direct), puis soutien et choix de langue en bas. Empilé sur téléphone. */
+:root{
+  --bg:#f3f5f1; --surface:#ffffff; --fg:#17231c; --muted:#4f5f55; --line:#c9d1ca;
+  --accent:#0a7a47; --accent-fg:#ffffff; --hl:#fcd116; --hl-fg:#3a3000; --soft:#e4efe7;
+  --display:'Space Grotesk',system-ui,'Segoe UI','Noto Sans Arabic','Noto Sans SC',sans-serif;
+  --body:'Inter',system-ui,'Segoe UI','Noto Sans Arabic','Noto Sans SC',sans-serif; --z:1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101612; --surface:#18211b; --fg:#e8eee9; --muted:#a6b4aa; --line:#33423a;
+  --accent:#3fcf8a; --accent-fg:#06210f; --soft:#1d2b22; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101612; --surface:#18211b; --fg:#e8eee9; --muted:#a6b4aa; --line:#33423a;
+  --accent:#3fcf8a; --accent-fg:#06210f; --soft:#1d2b22; color-scheme:dark}
+:root[data-hc="1"]{--bg:#fff;--surface:#fff;--fg:#000;--muted:#000;--line:#000;--accent:#005a2f;--accent-fg:#fff;--soft:#fff;--hl:#ffe600;--hl-fg:#000;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:calc(15px*var(--z))/1.6 var(--body);padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--accent);color:var(--accent-fg);padding:10px 14px;border-radius:6px;z-index:20;font-weight:600}
+.skip:focus{inset-inline-start:8px}
+.logo{height:46px;width:auto;margin-inline-end:auto}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px 0;align-items:center;justify-content:flex-end}
+header{padding-block:14px 20px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font:700 clamp(1.8em,5vw,2.6em)/1.15 var(--display);margin:0;text-wrap:balance}
+h1 mark{background:var(--hl);color:var(--hl-fg);padding:0 .15em}
+.lead{margin:8px 0 0;color:var(--muted);max-width:56ch}
+.free{font:600 .8em var(--body);letter-spacing:.06em;text-transform:uppercase;background:var(--soft);color:var(--accent);padding:6px 10px;border-radius:4px;border:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+details.sec{border-bottom:1px solid var(--line)}
+details.sec:last-child{border-bottom:0}
+details.sec>summary{cursor:pointer;list-style:none;padding:14px 16px;min-height:48px;font:700 1.05em var(--display);display:flex;align-items:center;gap:10px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"+";margin-inline-start:auto;color:var(--accent);font-size:1.3em}
+details.sec[open]>summary::after{content:"–"}
+.body{padding:0 16px 16px;display:grid;gap:12px}
+.tip{background:var(--soft);border-inline-start:4px solid var(--hl);padding:8px 12px;font-size:.9em;border-radius:4px}
+.tip b{font-weight:600}
+label{display:grid;gap:4px;font:600 .9em var(--body);color:var(--muted);min-width:0}
+input,textarea,select{font:1em var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:44px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:84px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.item{border:1px dashed var(--line);border-radius:6px;padding:12px;display:grid;gap:10px}
+.btn{font:600 .95em var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;min-height:44px;border-radius:6px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.del{color:var(--muted);justify-self:start}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center}
+.bar .sp{flex:1}
+.hint{font:600 .9em var(--body);color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--fg);padding:8px 14px;min-height:44px;font:600 .9em var(--body);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.side{position:sticky;top:12px}
+@media(max-width:860px){.side{position:static}}
+.sheetwrap{padding:16px;overflow-x:auto;background:var(--bg);border-radius:0 0 8px 8px}
+.photoRow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.avatar{width:88px;height:88px;border-radius:50%;background:var(--soft);border:1px solid var(--line);object-fit:cover;display:grid;place-items:center;color:var(--muted);flex:none}
+.avatar[hidden],.btn[hidden]{display:none}
+.photoRow .acts{display:flex;flex-wrap:wrap;gap:8px}
+/* La feuille de CV reste blanche dans les deux thèmes, comme du papier. */
+.sheet{background:#fff;color:#1b1f1c;width:100%;min-width:420px;max-width:640px;margin:0 auto;padding:32px 34px;font:13px/1.5 var(--body);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.sheet{--c:#0a7a47;--c2:#e4efe7}
+.sheet h2{font:700 12px var(--display);letter-spacing:.1em;text-transform:uppercase;margin:18px 0 6px;color:var(--c);border-bottom:1px solid #cfd8d1;padding-bottom:3px}
+.sheet .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.sheet .ph1{width:92px;height:92px;border-radius:6px;object-fit:cover;flex:none}
+.sheet .nm{font:700 26px/1.1 var(--display);margin:0}
+.sheet .tt{font-size:14px;color:#44504a;margin:4px 0 8px}
+.sheet .ct{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12px;color:#44504a}
+.sheet .e{margin:0 0 9px}
+.sheet .e .h{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.sheet .e .h span:last-child{font-weight:400;color:#5b6a60;white-space:nowrap;font-size:12px}
+.sheet .e .o{color:#44504a}
+.sheet .e p{margin:2px 0 0;white-space:pre-line}
+.sheet .chips{display:flex;flex-wrap:wrap;gap:5px}
+.sheet .chips span{background:var(--c2);padding:2px 8px;border-radius:3px;font-size:12px}
+.sheet.modern{padding:0;display:grid;grid-template-columns:34% 1fr;min-width:480px}
+.sheet.modern .l{background:#0f3d2a;color:#eaf3ed;padding:28px 18px}
+.sheet.modern .l h2{color:#fcd116;border-color:#2f6a50}
+.sheet.modern .l .ct{flex-direction:column;color:#cfe3d6}
+.sheet.modern .l .chips span{background:#1d5b40;color:#fff}
+.sheet.modern .r{padding:28px 24px}
+.sheet.modern .nm{color:#fff;font-size:22px}
+.sheet.modern .tt{color:#cfe3d6}
+.sheet.modern .ph1{border-radius:50%;margin:0 0 14px;width:96px;height:96px}
+.sheet.t-pro{--c:#1d3557;--c2:#e6ebf2}
+.sheet.t-first{--c:#b45309;--c2:#fdf0dc}
+.sheet.t-simple{--c:#000;--c2:#fff;font-family:Arial,Helvetica,sans-serif}
+.sheet.t-simple h2{border-bottom:1px solid #000;letter-spacing:.06em}
+.sheet.t-simple .chips{gap:0 4px}
+.sheet.t-simple .chips span{padding:0;background:none}
+.sheet.t-simple .chips span:not(:last-child)::after{content:","}
+.sheet.t-creative{--c:#0f3d2a;--c2:#fff3b8}
+.sheet.t-creative .top{background:#0f3d2a;color:#fff;margin:-32px -34px 18px;padding:26px 34px;align-items:center}
+.sheet.t-creative .top .tt,.sheet.t-creative .top .ct{color:#d6eadc}
+.sheet.t-creative .ph1{border-radius:50%;border:3px solid #fcd116;width:96px;height:96px}
+.sheet.t-creative h2{border-bottom:2px solid #fcd116}
+.ph{color:#8a958e;font-style:italic}
+.tplbar{padding:12px 16px 0;display:grid;gap:8px}
+.tpls{display:flex;flex-wrap:wrap;gap:8px}
+.tpls .btn{padding:6px 12px}
+.dl{padding:16px;border-top:1px solid var(--line);display:grid;gap:12px}
+.dl h3{font:700 1.1em var(--display);margin:0}
+.dl h4{font:700 1em var(--display);margin:4px 0 0}
+.dl p{margin:0}
+.gr{display:grid;gap:12px}
+[hidden]{display:none!important}
+.steps{margin:0;padding-inline-start:1.3em;display:grid;gap:12px}
+.steps .pays{margin-top:8px}
+.unl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.unl label{flex:1;min-width:180px}
+.ok{font-weight:600;color:var(--accent)}
+.note{font-size:.9em;color:var(--muted);padding:12px 16px;border-top:1px solid var(--line)}
+.toast{font-size:.9em;color:var(--accent);font-weight:600}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:24px}
+.more section{padding:20px;display:grid;gap:12px;align-content:start}
+.more h2{font:700 1.2em var(--display);margin:0}
+.more p{margin:0;max-width:60ch}
+.pays{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.pays li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.pays b{min-width:8em}
+.num{font:600 1.15em var(--display);letter-spacing:.04em;user-select:all;direction:ltr}
+.warn{font-size:.9em;background:var(--soft);padding:8px 12px;border-radius:4px;border-inline-start:4px solid var(--hl)}
+.langs{display:flex;flex-wrap:wrap;gap:8px}
+.langs .btn{font-size:1.05em}
+[dir="rtl"] .sheet{direction:rtl}
+@media (prefers-reduced-motion:no-preference){.btn{transition:border-color .15s}}
+</style>
+
+<a class="skip" href="#form" data-i="skip"></a>
+<div class="wrap">
+<div class="tools" role="group" aria-label="Accessibilité / Accessibility">
+  <svg class="logo" viewBox="20 12 332 148" role="img" aria-label="LICS" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="var(--accent)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M42 36 V128 H96"/><path d="M132 62 V128"/><path d="M238 68 A40 40 0 1 0 238 122"/><path d="M332 64 C322 40 280 40 280 68 C280 98 334 88 334 116 C334 142 290 142 276 118"/></g><circle cx="132" cy="33" r="12" fill="#f97316"/><rect x="42" y="150" width="292" height="5" rx="2.5" fill="#f97316"/></svg>
+  <button class="btn" id="langJump" type="button"><span data-i="langBtn"></span> · Language</button>
+  <button class="btn" id="zm" type="button" aria-label="A−">A−</button>
+  <button class="btn" id="zp" type="button" aria-label="A+">A+</button>
+  <button class="btn" id="hc" type="button" aria-pressed="false" data-i="contrast"></button>
+</div>
+<header>
+  <div>
+    <h1 data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
+  </div>
+  <span class="free" data-i="free"></span>
+</header>
+
+<main id="form" class="cols" tabindex="-1">
+  <section class="panel">
+    <div class="bar">
+      <span class="hint" data-i="exNote"></span>
+      <span class="sp"></span>
+      <button class="btn" id="clear" type="button" data-i="clear"></button>
+    </div>
+
+    <details class="sec" open>
+      <summary data-i="s1"></summary>
+      <div class="body">
+        <div class="tip" data-i="t1"></div>
+        <div class="photoRow">
+          <img id="avatar" class="avatar" alt="" hidden>
+          <div class="avatar" id="avatarEmpty" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>
+          <div style="display:grid;gap:8px;min-width:0">
+            <span class="hint" data-i="photo"></span>
+            <div class="acts">
+              <button class="btn" id="photoBtn" type="button"></button>
+              <button class="btn del" id="photoDel" type="button" data-i="photoRemove" hidden></button>
+            </div>
+            <input id="photoFile" type="file" accept="image/*" hidden>
+            <span class="hint" style="font-weight:400" data-i="photoTip"></span>
+          </div>
+        </div>
+        <div class="row2">
+          <label><span data-i="name"></span><input id="name" data-k="name" autocomplete="name"></label>
+          <label><span data-i="title"></span><input id="title" data-k="title"></label>
+          <label><span data-i="phone"></span><input id="phone" data-k="phone" inputmode="tel" autocomplete="tel"></label>
+          <label><span data-i="email"></span><input id="email" data-k="email" inputmode="email" autocomplete="email"></label>
+          <label><span data-i="city"></span><input id="city" data-k="city"></label>
+        </div>
+      </div>
+    </details>
+
+    <details class="sec" open>
+      <summary data-i="s2"></summary>
+      <div class="body">
+        <div class="tip" data-i="t2"></div>
+        <label><span data-i="summary"></span><textarea id="summary" data-k="summary"></textarea></label>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary data-i="s3"></summary>
+      <div class="body">
+        <div class="tip" data-i="t3"></div>
+        <div id="expList" style="display:grid;gap:12px"></div>
+        <button class="btn" id="addExp" type="button" data-i="addExp"></button>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary data-i="s4"></summary>
+      <div class="body">
+        <div class="tip" data-i="t4"></div>
+        <div id="eduList" style="display:grid;gap:12px"></div>
+        <button class="btn" id="addEdu" type="button" data-i="addEdu"></button>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary data-i="s5"></summary>
+      <div class="body">
+        <div class="tip" data-i="t5"></div>
+        <label><span data-i="skills"></span><textarea id="skills" data-k="skills" style="min-height:64px"></textarea></label>
+        <label><span data-i="langs"></span><input id="langs" data-k="langs"></label>
+        <label><span data-i="interests"></span><input id="interests" data-k="interests"></label>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel side" aria-labelledby="prevTitle">
+    <h2 id="prevTitle" class="hint" style="margin:0;padding:12px 16px 0;font-weight:600" data-i="prevL"></h2>
+    <div class="tplbar"><span class="hint" data-i="tplL"></span><div class="tpls" id="tplSeg" role="group"></div></div>
+    <div style="height:12px"></div>
+    <div class="sheetwrap"><div id="sheet"></div></div>
+    <div class="dl" id="dl">
+      <h3 data-i="dlT"></h3>
+      <div id="locked" class="gr">
+        <p data-i="dlLocked"></p>
+        <p class="hint" data-i="rule"></p>
+        <div style="display:grid;gap:8px"><span class="hint" data-i="whoT"></span><div class="tpls" id="who" role="group"></div></div>
+        <h4 data-i="stepsT"></h4>
+        <ol class="steps">
+          <li><span id="st1"></span><ul class="pays" id="pays"></ul></li>
+          <li><span data-i="st2"></span> <b id="proof"></b><ul class="pays" id="contacts"></ul></li>
+          <li data-i="st3"></li>
+        </ol>
+        <div class="warn" data-i="payNote"></div>
+        <div class="unl">
+          <label><span data-i="code"></span><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"></label>
+          <button class="btn pri" id="unlock" type="button" data-i="unlock"></button>
+        </div>
+      </div>
+      <div id="open" class="gr" hidden>
+        <p class="ok" data-i="unlocked"></p>
+        <p class="hint" id="left"></p>
+        <div><button class="btn pri" id="dlBtn" type="button" data-i="dlBtn"></button></div>
+      </div>
+      <span class="toast" id="toast" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+
+<div class="more">
+  <section class="panel" id="langSec" tabindex="-1" aria-labelledby="langT">
+    <h2 id="langT" data-i="langT"></h2>
+    <p data-i="langHow"></p>
+    <div class="langs" id="langs2" role="group"></div>
+  </section>
+</div>
+</div>
+
+<script>
+(function(){
+var T={
+fr:{h1:"Fais ton CV <mark>gratuitement</mark>, étape par étape",lead:"Remplis les cases, lis les conseils en jaune, et ton CV se construit sous tes yeux. Pas besoin de savoir utiliser Word. Pas besoin d'argent.",free:"100 % gratuit",langBtn:"Langue",exNote:"Les champs contiennent un exemple.",clear:"Vider l'exemple",
+s1:"1. Qui es-tu ?",s2:"2. Ton profil",s3:"3. Expériences et stages",s4:"4. Formation",s5:"5. Compétences, langues, loisirs",
+t1:"<b>Conseil :</b> mets un numéro qui marche et une adresse e-mail sérieuse (prenom.nom, pas surnom123).",t2:"<b>Conseil :</b> 2 ou 3 phrases. Dis qui tu es, ce que tu sais faire, et ce que tu cherches.",t3:"<b>Conseil :</b> pas d'emploi officiel ? Compte les stages, le bénévolat, les petits services rendus et les projets personnels.",t4:"<b>Conseil :</b> commence par le diplôme le plus récent. Ajoute aussi les formations courtes et les certificats.",t5:"<b>Conseil :</b> sépare chaque élément par une virgule. Garde seulement ce que tu maîtrises vraiment.",
+photo:"Photo (facultatif)",photoAdd:"Ajouter une photo",photoChange:"Changer la photo",photoRemove:"Retirer la photo",photoTip:"Choisis une photo nette, de face, sur fond simple. Elle reste sur ton appareil.",
+name:"Prénom et nom",title:"Poste visé",phone:"Téléphone",email:"E-mail",city:"Ville, pays",summary:"Présentation courte",role:"Poste ou rôle",org:"Lieu ou organisation",period:"Période",desc:"Ce que tu as fait (une ligne par tâche)",deg:"Diplôme ou formation",school:"École ou centre",year:"Année",skills:"Compétences",langs:"Langues",interests:"Centres d'intérêt",
+addExp:"+ Ajouter une expérience",addEdu:"+ Ajouter une formation",del:"Supprimer",tplC:"Classique",tplM:"Moderne",copy:"Copier le texte",copied:"Copié",copyFail:"Copie impossible",
+note:"Ton CV reste dans ce navigateur. Pour l'envoyer, copie le texte et colle-le dans Word, Google Docs ou un message.",
+hProfile:"Profil",hExp:"Expériences",hEdu:"Formation",hSkills:"Compétences",hLang:"Langues",hInt:"Centres d'intérêt",hContact:"Contact",yourName:"Ton nom",yourTitle:"Poste visé",
+payT:"Soutenir ce service (facultatif)",payP:"Le CV reste gratuit pour tout le monde. Si tu veux nous aider à continuer, envoie le montant de ton choix par Mobile Money.",payTo:"Au nom de",payNum:"Numéro",payCopy:"Copier le numéro",payNote:"Ne donne jamais ton code secret. Vérifie le nom du bénéficiaire avant de confirmer.",
+langT:"Changer de langue",langHow:"Appuie sur le nom de ta langue. Tout le site change aussitôt. Ce que tu écris ne se traduit pas tout seul : écris ton CV dans la langue que tu veux.",size:"Taille du texte",contrast:"Contraste élevé",skip:"Aller au formulaire",tplL:"Modèle",prevL:"Aperçu du CV"},
+en:{h1:"Make your CV <mark>for free</mark>, step by step",lead:"Fill in the boxes, read the yellow tips, and your CV builds itself in front of you. No need to know Word. No need for money.",free:"100% free",langBtn:"Language",exNote:"The fields hold an example.",clear:"Clear the example",
+s1:"1. Who are you?",s2:"2. Your profile",s3:"3. Experience and internships",s4:"4. Education",s5:"5. Skills, languages, hobbies",
+t1:"<b>Tip:</b> use a phone number that works and a serious e-mail address (first.last, not nickname123).",t2:"<b>Tip:</b> 2 or 3 sentences. Say who you are, what you can do, and what you are looking for.",t3:"<b>Tip:</b> no official job yet? Count internships, volunteering, small services you gave and personal projects.",t4:"<b>Tip:</b> start with your most recent diploma. Add short trainings and certificates too.",t5:"<b>Tip:</b> separate each item with a comma. Keep only what you really master.",
+photo:"Photo (optional)",photoAdd:"Add a photo",photoChange:"Change photo",photoRemove:"Remove photo",photoTip:"Pick a clear, front-facing photo on a plain background. It stays on your device.",
+name:"First and last name",title:"Job you want",phone:"Phone",email:"E-mail",city:"City, country",summary:"Short introduction",role:"Job title or role",org:"Place or organisation",period:"Period",desc:"What you did (one line per task)",deg:"Diploma or training",school:"School or centre",year:"Year",skills:"Skills",langs:"Languages",interests:"Interests",
+addExp:"+ Add an experience",addEdu:"+ Add a training",del:"Delete",tplC:"Classic",tplM:"Modern",copy:"Copy text",copied:"Copied",copyFail:"Could not copy",
+note:"Your CV stays in this browser. To send it, copy the text and paste it into Word, Google Docs or a message.",
+hProfile:"Profile",hExp:"Experience",hEdu:"Education",hSkills:"Skills",hLang:"Languages",hInt:"Interests",hContact:"Contact",yourName:"Your name",yourTitle:"Job you want",
+payT:"Support this service (optional)",payP:"The CV stays free for everyone. If you want to help us keep going, send any amount you like by Mobile Money.",payTo:"In the name of",payNum:"Number",payCopy:"Copy number",payNote:"Never share your secret code. Check the recipient's name before you confirm.",
+langT:"Change language",langHow:"Tap the name of your language. The whole site changes at once. What you type is not translated for you: write your CV in the language you want.",size:"Text size",contrast:"High contrast",skip:"Go to the form",tplL:"Template",prevL:"CV preview"},
+es:{h1:"Haz tu CV <mark>gratis</mark>, paso a paso",lead:"Rellena los campos, lee los consejos amarillos y tu CV se crea ante tus ojos. No hace falta saber usar Word ni tener dinero.",free:"100 % gratis",langBtn:"Idioma",exNote:"Los campos tienen un ejemplo.",clear:"Borrar el ejemplo",
+s1:"1. ¿Quién eres?",s2:"2. Tu perfil",s3:"3. Experiencia y prácticas",s4:"4. Formación",s5:"5. Habilidades, idiomas, aficiones",
+t1:"<b>Consejo:</b> pon un teléfono que funcione y un correo serio (nombre.apellido, no apodo123).",t2:"<b>Consejo:</b> 2 o 3 frases. Di quién eres, qué sabes hacer y qué buscas.",t3:"<b>Consejo:</b> ¿sin empleo oficial? Cuenta prácticas, voluntariado, pequeños servicios y proyectos personales.",t4:"<b>Consejo:</b> empieza por el título más reciente. Añade cursos cortos y certificados.",t5:"<b>Consejo:</b> separa cada elemento con una coma. Deja solo lo que dominas de verdad.",
+photo:"Foto (opcional)",photoAdd:"Añadir foto",photoChange:"Cambiar foto",photoRemove:"Quitar foto",photoTip:"Elige una foto nítida, de frente y con fondo sencillo. Se queda en tu dispositivo.",
+name:"Nombre y apellido",title:"Puesto deseado",phone:"Teléfono",email:"Correo electrónico",city:"Ciudad, país",summary:"Presentación breve",role:"Puesto o función",org:"Lugar u organización",period:"Periodo",desc:"Lo que hiciste (una línea por tarea)",deg:"Título o formación",school:"Escuela o centro",year:"Año",skills:"Habilidades",langs:"Idiomas",interests:"Intereses",
+addExp:"+ Añadir experiencia",addEdu:"+ Añadir formación",del:"Eliminar",tplC:"Clásico",tplM:"Moderno",copy:"Copiar texto",copied:"Copiado",copyFail:"No se pudo copiar",
+note:"Tu CV se queda en este navegador. Para enviarlo, copia el texto y pégalo en Word, Google Docs o un mensaje.",
+hProfile:"Perfil",hExp:"Experiencia",hEdu:"Formación",hSkills:"Habilidades",hLang:"Idiomas",hInt:"Intereses",hContact:"Contacto",yourName:"Tu nombre",yourTitle:"Puesto deseado",
+payT:"Apoyar este servicio (opcional)",payP:"El CV sigue siendo gratis para todos. Si quieres ayudarnos a continuar, envía la cantidad que quieras por Mobile Money.",payTo:"A nombre de",payNum:"Número",payCopy:"Copiar número",payNote:"Nunca des tu código secreto. Comprueba el nombre del destinatario antes de confirmar.",
+langT:"Cambiar de idioma",langHow:"Pulsa el nombre de tu idioma. Todo el sitio cambia al instante. Lo que escribes no se traduce solo: escribe tu CV en el idioma que quieras.",size:"Tamaño del texto",contrast:"Contraste alto",skip:"Ir al formulario",tplL:"Modelo",prevL:"Vista previa del CV"},
+pt:{h1:"Faz o teu CV <mark>de graça</mark>, passo a passo",lead:"Preenche os campos, lê as dicas amarelas e o teu CV constrói-se à tua frente. Não precisas de saber usar Word nem de dinheiro.",free:"100 % grátis",langBtn:"Idioma",exNote:"Os campos têm um exemplo.",clear:"Limpar o exemplo",
+s1:"1. Quem és tu?",s2:"2. O teu perfil",s3:"3. Experiência e estágios",s4:"4. Formação",s5:"5. Competências, idiomas, hobbies",
+t1:"<b>Dica:</b> usa um telefone que funcione e um e-mail sério (nome.apelido, não alcunha123).",t2:"<b>Dica:</b> 2 ou 3 frases. Diz quem és, o que sabes fazer e o que procuras.",t3:"<b>Dica:</b> sem emprego oficial? Conta estágios, voluntariado, pequenos serviços e projetos pessoais.",t4:"<b>Dica:</b> começa pelo diploma mais recente. Junta cursos curtos e certificados.",t5:"<b>Dica:</b> separa cada item com vírgula. Deixa só o que dominas mesmo.",
+photo:"Foto (opcional)",photoAdd:"Adicionar foto",photoChange:"Mudar foto",photoRemove:"Remover foto",photoTip:"Escolhe uma foto nítida, de frente, com fundo simples. Fica no teu aparelho.",
+name:"Nome e apelido",title:"Cargo pretendido",phone:"Telefone",email:"E-mail",city:"Cidade, país",summary:"Apresentação curta",role:"Cargo ou função",org:"Local ou organização",period:"Período",desc:"O que fizeste (uma linha por tarefa)",deg:"Diploma ou formação",school:"Escola ou centro",year:"Ano",skills:"Competências",langs:"Idiomas",interests:"Interesses",
+addExp:"+ Adicionar experiência",addEdu:"+ Adicionar formação",del:"Apagar",tplC:"Clássico",tplM:"Moderno",copy:"Copiar texto",copied:"Copiado",copyFail:"Não foi possível copiar",
+note:"O teu CV fica neste navegador. Para o enviar, copia o texto e cola-o no Word, Google Docs ou numa mensagem.",
+hProfile:"Perfil",hExp:"Experiência",hEdu:"Formação",hSkills:"Competências",hLang:"Idiomas",hInt:"Interesses",hContact:"Contacto",yourName:"O teu nome",yourTitle:"Cargo pretendido",
+payT:"Apoiar este serviço (opcional)",payP:"O CV continua grátis para todos. Se quiseres ajudar-nos a continuar, envia o valor que quiseres por Mobile Money.",payTo:"Em nome de",payNum:"Número",payCopy:"Copiar número",payNote:"Nunca dês o teu código secreto. Confirma o nome do destinatário antes de validar.",
+langT:"Mudar de idioma",langHow:"Toca no nome do teu idioma. O site inteiro muda logo. O que escreves não se traduz sozinho: escreve o teu CV no idioma que quiseres.",size:"Tamanho do texto",contrast:"Contraste alto",skip:"Ir para o formulário",tplL:"Modelo",prevL:"Pré-visualização do CV"},
+ar:{h1:"اصنع سيرتك الذاتية <mark>مجانًا</mark> خطوة بخطوة",lead:"املأ الخانات واقرأ النصائح الصفراء وستُبنى سيرتك الذاتية أمام عينيك. لا تحتاج إلى معرفة برنامج وورد ولا إلى مال.",free:"مجاني 100٪",langBtn:"اللغة",exNote:"الحقول تحتوي على مثال.",clear:"مسح المثال",
+s1:"1. من أنت؟",s2:"2. ملفك الشخصي",s3:"3. الخبرات والتدريب",s4:"4. التعليم",s5:"5. المهارات واللغات والهوايات",
+t1:"<b>نصيحة:</b> اكتب رقم هاتف يعمل وبريدًا إلكترونيًا جادًا (الاسم.اللقب).",t2:"<b>نصيحة:</b> جملتان أو ثلاث. قل من أنت وماذا تجيد وعمّا تبحث.",t3:"<b>نصيحة:</b> ليس لديك وظيفة رسمية؟ اذكر التدريب والعمل التطوعي والخدمات الصغيرة والمشاريع الشخصية.",t4:"<b>نصيحة:</b> ابدأ بأحدث شهادة. أضف الدورات القصيرة والشهادات.",t5:"<b>نصيحة:</b> افصل بين العناصر بفاصلة. اكتب فقط ما تتقنه فعلًا.",
+photo:"صورة (اختياري)",photoAdd:"إضافة صورة",photoChange:"تغيير الصورة",photoRemove:"حذف الصورة",photoTip:"اختر صورة واضحة من الأمام بخلفية بسيطة. تبقى على جهازك.",
+name:"الاسم واللقب",title:"الوظيفة المطلوبة",phone:"الهاتف",email:"البريد الإلكتروني",city:"المدينة، الدولة",summary:"نبذة قصيرة",role:"المسمى الوظيفي",org:"المكان أو الجهة",period:"الفترة",desc:"ما قمت به (سطر لكل مهمة)",deg:"الشهادة أو التكوين",school:"المدرسة أو المركز",year:"السنة",skills:"المهارات",langs:"اللغات",interests:"الاهتمامات",
+addExp:"+ إضافة خبرة",addEdu:"+ إضافة تعليم",del:"حذف",tplC:"كلاسيكي",tplM:"عصري",copy:"نسخ النص",copied:"تم النسخ",copyFail:"تعذر النسخ",
+note:"تبقى سيرتك في هذا المتصفح. لإرسالها انسخ النص والصقه في وورد أو جوجل دوكس أو رسالة.",
+hProfile:"نبذة",hExp:"الخبرات",hEdu:"التعليم",hSkills:"المهارات",hLang:"اللغات",hInt:"الاهتمامات",hContact:"التواصل",yourName:"اسمك",yourTitle:"الوظيفة المطلوبة",
+payT:"ادعم هذه الخدمة (اختياري)",payP:"تبقى السيرة الذاتية مجانية للجميع. إن أردت مساعدتنا على الاستمرار فأرسل المبلغ الذي تريده عبر الموبايل موني.",payTo:"باسم",payNum:"الرقم",payCopy:"نسخ الرقم",payNote:"لا تعطِ رمزك السري أبدًا. تأكد من اسم المستفيد قبل التأكيد.",
+langT:"تغيير اللغة",langHow:"اضغط على اسم لغتك فيتغير الموقع كله فورًا. ما تكتبه لا يُترجم تلقائيًا: اكتب سيرتك باللغة التي تريدها.",size:"حجم النص",contrast:"تباين عالٍ",skip:"انتقل إلى النموذج",tplL:"القالب",prevL:"معاينة السيرة الذاتية"},
+sw:{h1:"Tengeneza wasifu wako <mark>bure</mark>, hatua kwa hatua",lead:"Jaza kwenye visanduku, soma ushauri wa njano, na wasifu wako utajengwa mbele ya macho yako. Huhitaji kujua Word wala pesa.",free:"Bure 100%",langBtn:"Lugha",exNote:"Visanduku vina mfano.",clear:"Futa mfano",
+s1:"1. Wewe ni nani?",s2:"2. Wasifu wako",s3:"3. Uzoefu na mafunzo kazini",s4:"4. Elimu",s5:"5. Ujuzi, lugha, mapendeleo",
+t1:"<b>Ushauri:</b> weka namba ya simu inayofanya kazi na barua pepe ya heshima (jina.jina, si jina la utani).",t2:"<b>Ushauri:</b> sentensi 2 au 3. Sema wewe ni nani, unaweza nini, na unatafuta nini.",t3:"<b>Ushauri:</b> huna ajira rasmi? Hesabu mafunzo kazini, kujitolea, huduma ndogo na miradi binafsi.",t4:"<b>Ushauri:</b> anza na cheti cha hivi karibuni. Ongeza mafunzo mafupi na vyeti.",t5:"<b>Ushauri:</b> tenganisha kila kitu kwa koma. Weka tu unachokimudu kweli.",
+photo:"Picha (hiari)",photoAdd:"Weka picha",photoChange:"Badilisha picha",photoRemove:"Ondoa picha",photoTip:"Chagua picha safi, ya uso, yenye mandhari rahisi. Inabaki kwenye kifaa chako.",
+name:"Jina la kwanza na la mwisho",title:"Kazi unayotaka",phone:"Simu",email:"Barua pepe",city:"Mji, nchi",summary:"Utangulizi mfupi",role:"Cheo au kazi",org:"Mahali au shirika",period:"Kipindi",desc:"Ulichofanya (mstari mmoja kwa kila kazi)",deg:"Cheti au mafunzo",school:"Shule au kituo",year:"Mwaka",skills:"Ujuzi",langs:"Lugha",interests:"Mapendeleo",
+addExp:"+ Ongeza uzoefu",addEdu:"+ Ongeza elimu",del:"Futa",tplC:"Kawaida",tplM:"Kisasa",copy:"Nakili maandishi",copied:"Imenakiliwa",copyFail:"Imeshindwa kunakili",
+note:"Wasifu wako unabaki kwenye kivinjari hiki. Ili kuutuma, nakili maandishi na ubandike kwenye Word, Google Docs au ujumbe.",
+hProfile:"Wasifu",hExp:"Uzoefu",hEdu:"Elimu",hSkills:"Ujuzi",hLang:"Lugha",hInt:"Mapendeleo",hContact:"Mawasiliano",yourName:"Jina lako",yourTitle:"Kazi unayotaka",
+payT:"Saidia huduma hii (hiari)",payP:"Wasifu unabaki bure kwa kila mtu. Ukitaka kutusaidia kuendelea, tuma kiasi unachotaka kwa Mobile Money.",payTo:"Kwa jina la",payNum:"Namba",payCopy:"Nakili namba",payNote:"Usitoe kamwe namba yako ya siri. Hakikisha jina la mpokeaji kabla ya kuthibitisha.",
+langT:"Badilisha lugha",langHow:"Gusa jina la lugha yako. Tovuti nzima inabadilika mara moja. Unachoandika hakitafsiriwi chenyewe: andika wasifu wako kwa lugha unayotaka.",size:"Ukubwa wa maandishi",contrast:"Utofautishaji wa juu",skip:"Nenda kwenye fomu",tplL:"Muundo",prevL:"Mwonekano wa wasifu"},
+zh:{h1:"<mark>免费</mark>制作你的简历，一步一步来",lead:"填写空格，阅读黄色提示，简历就会在你眼前生成。不需要会用 Word，也不需要花钱。",free:"完全免费",langBtn:"语言",exNote:"输入框里是示例。",clear:"清除示例",
+s1:"1. 你是谁？",s2:"2. 个人简介",s3:"3. 工作与实习经历",s4:"4. 教育背景",s5:"5. 技能、语言、爱好",
+t1:"<b>提示：</b>填写能接通的电话和正式的邮箱（姓名.姓氏，不要用昵称123）。",t2:"<b>提示：</b>写两三句话，说明你是谁、会做什么、想找什么。",t3:"<b>提示：</b>没有正式工作？可以写实习、志愿服务、帮忙做的小事和个人项目。",t4:"<b>提示：</b>从最近的学历写起，也可以加上短期培训和证书。",t5:"<b>提示：</b>每一项用逗号隔开，只写你真正掌握的。",
+photo:"照片（可选）",photoAdd:"添加照片",photoChange:"更换照片",photoRemove:"删除照片",photoTip:"请选择清晰的正面照，背景简单。照片只保存在你的设备上。",
+name:"姓名",title:"应聘职位",phone:"电话",email:"邮箱",city:"城市，国家",summary:"简短介绍",role:"职位或角色",org:"地点或单位",period:"时间",desc:"你做了什么（每项一行）",deg:"学历或培训",school:"学校或机构",year:"年份",skills:"技能",langs:"语言",interests:"兴趣爱好",
+addExp:"+ 添加经历",addEdu:"+ 添加教育",del:"删除",tplC:"经典",tplM:"现代",copy:"复制文字",copied:"已复制",copyFail:"复制失败",
+note:"你的简历保存在此浏览器中。要发送，请复制文字并粘贴到 Word、Google 文档或消息中。",
+hProfile:"简介",hExp:"工作经历",hEdu:"教育背景",hSkills:"技能",hLang:"语言",hInt:"兴趣爱好",hContact:"联系方式",yourName:"你的姓名",yourTitle:"应聘职位",
+payT:"支持这项服务（自愿）",payP:"简历对所有人永远免费。如果你想帮助我们继续做下去，可以通过 Mobile Money 发送任意金额。",payTo:"收款人",payNum:"号码",payCopy:"复制号码",payNote:"切勿透露你的密码。确认前请核对收款人姓名。",
+langT:"切换语言",langHow:"点击你的语言名称，整个网站会立即切换。你输入的内容不会自动翻译，请用你想要的语言写简历。",size:"文字大小",contrast:"高对比度",skip:"跳到表单",tplL:"模板",prevL:"简历预览"},
+yo:{h1:"Ṣe CV rẹ <mark>lọ́fẹ̀ẹ́</mark>, ní ìgbésẹ̀ kọ̀ọ̀kan",lead:"Kún àwọn àpótí náà, ka àwọn ìmọ̀ràn aláwọ̀ ofeefee, CV rẹ yóò sì hàn níwájú rẹ. O kò nílò Word tàbí owó.",free:"Ọ̀fẹ́ pátápátá",langBtn:"Èdè",exNote:"Àpẹẹrẹ wà nínú àwọn àpótí.",clear:"Pa àpẹẹrẹ rẹ́",
+s1:"1. Ta ni ọ́?",s2:"2. Àkọsílẹ̀ rẹ",s3:"3. Iṣẹ́ àti ìdánrawò",s4:"4. Ẹ̀kọ́",s5:"5. Ọgbọ́n, èdè, ìgbádùn",
+t1:"<b>Ìmọ̀ràn:</b> fi nọ́ńbà fóònù tó ń ṣiṣẹ́ àti ímeèlì tó yẹ (orúkọ.orúkọ).",t2:"<b>Ìmọ̀ràn:</b> gbólóhùn méjì tàbí mẹ́ta. Sọ ẹni tí o jẹ́, ohun tí o lè ṣe àti ohun tí o ń wá.",t3:"<b>Ìmọ̀ràn:</b> kò sí iṣẹ́ àkọ́sílẹ̀? Kọ ìdánrawò, iṣẹ́ àtinúwá, iṣẹ́ kékeré àti iṣẹ́ àkànṣe rẹ.",t4:"<b>Ìmọ̀ràn:</b> bẹ̀rẹ̀ pẹ̀lú ìwé ẹ̀rí tuntun jùlọ. Fi àwọn ìdánilẹ́kọ̀ọ́ kúkúrú kún un.",t5:"<b>Ìmọ̀ràn:</b> fi àmì kọ́ma pín ohun kọ̀ọ̀kan. Kọ ohun tí o mọ̀ gan-an nìkan.",
+photo:"Fọ́tò (kò pọn dandan)",photoAdd:"Fi fọ́tò kún un",photoChange:"Yí fọ́tò padà",photoRemove:"Yọ fọ́tò kúrò",photoTip:"Yan fọ́tò tó hàn kedere, ojú rẹ ní iwájú, ẹ̀yìn tó rọrùn. Ó wà lórí ẹ̀rọ rẹ nìkan.",
+name:"Orúkọ àti orúkọ ìdílé",title:"Iṣẹ́ tí o fẹ́",phone:"Fóònù",email:"Ímeèlì",city:"Ìlú, orílẹ̀-èdè",summary:"Ìfihàn kúkúrú",role:"Iṣẹ́ tàbí ipò",org:"Ibi tàbí àjọ",period:"Àkókò",desc:"Ohun tí o ṣe (ìlà kan fún iṣẹ́ kọ̀ọ̀kan)",deg:"Ìwé ẹ̀rí tàbí ìdánilẹ́kọ̀ọ́",school:"Ilé-ìwé tàbí ibùdó",year:"Ọdún",skills:"Ọgbọ́n",langs:"Èdè",interests:"Ìgbádùn",
+addExp:"+ Fi iṣẹ́ kún un",addEdu:"+ Fi ẹ̀kọ́ kún un",del:"Pa rẹ́",tplC:"Àtijọ́",tplM:"Òde òní",copy:"Dà ọ̀rọ̀ kọ",copied:"A ti dà á kọ",copyFail:"Kò ṣeé dà kọ",
+note:"CV rẹ wà nínú ẹ̀rọ aṣàwárí yìí. Láti fi ránṣẹ́, dà ọ̀rọ̀ kọ kí o sì lẹ̀ ẹ́ sínú Word, Google Docs tàbí ìfiránṣẹ́.",
+hProfile:"Àkọsílẹ̀",hExp:"Iṣẹ́",hEdu:"Ẹ̀kọ́",hSkills:"Ọgbọ́n",hLang:"Èdè",hInt:"Ìgbádùn",hContact:"Ìbáraẹnisọ̀rọ̀",yourName:"Orúkọ rẹ",yourTitle:"Iṣẹ́ tí o fẹ́",
+payT:"Ran iṣẹ́ yìí lọ́wọ́ (kò pọn dandan)",payP:"CV wà lọ́fẹ̀ẹ́ fún gbogbo ènìyàn. Tí o bá fẹ́ ràn wá lọ́wọ́, fi iye tí o fẹ́ ránṣẹ́ nípasẹ̀ Mobile Money.",payTo:"Ní orúkọ",payNum:"Nọ́ńbà",payCopy:"Dà nọ́ńbà kọ",payNote:"Má ṣe fún ẹnikẹ́ni ní kóòdù àṣírí rẹ. Ṣàyẹ̀wò orúkọ olùgbà kí o tó jẹ́rìí sí i.",
+langT:"Yí èdè padà",langHow:"Tẹ orúkọ èdè rẹ. Gbogbo ojú-òpó yóò yí padà lẹ́sẹ̀kẹsẹ̀. Ohun tí o kọ kò ní túmọ̀ fúnra rẹ̀: kọ CV rẹ ní èdè tí o fẹ́.",size:"Ìwọ̀n ọ̀rọ̀",contrast:"Ìyàtọ̀ àwọ̀ gíga",skip:"Lọ sí fọ́ọ̀mù",tplL:"Àwòṣe",prevL:"Àyẹ̀wò CV"}
+};
+
+var T2={
+fr:{h1:"Crée ton CV <mark>étape par étape</mark>",lead:"Remplis les cases et lis les conseils : ton CV se construit sous tes yeux. Tu vois le résultat gratuitement. Tu paies seulement pour télécharger le PDF.",free:"Aperçu gratuit",tplL:"Choisis ton modèle",
+tn_student:"Étudiant",tn_first:"Premier emploi",tn_pro:"Professionnel",tn_classic:"Classique",tn_modern:"Moderne",tn_creative:"Créatif",tn_simple:"Simple (ATS)",
+dlT:"Télécharger ton CV en PDF",dlLocked:"Le téléchargement se débloque après paiement. L'aperçu reste gratuit.",stepsT:"Comment faire",
+st1:"Envoie {price} par Mobile Money à l'un de ces numéros.",st2:"Envoie la preuve du paiement (capture d'écran ou numéro de transaction) avec ton nom, à l'un de ces contacts.",st3:"Quand le paiement est vérifié, tu reçois un code. Écris-le ici.",
+contactT:"Contacts",code:"Ton code",unlock:"Débloquer",badCode:"Code incorrect. Vérifie et réessaie.",unlocked:"Paiement vérifié. Tu peux télécharger ton CV.",dlBtn:"Télécharger le PDF",dlBusy:"Création du PDF…",dlSaved:"PDF enregistré",dlFail:"Le téléchargement a échoué. Réessaie.",dlNone:"Le téléchargement n'est pas disponible ici. Ouvre le site dans un navigateur."},
+en:{h1:"Build your CV <mark>step by step</mark>",lead:"Fill in the boxes and read the tips: your CV builds itself in front of you. You see the result for free. You only pay to download the PDF.",free:"Free preview",tplL:"Choose your template",
+tn_student:"Student",tn_first:"First job",tn_pro:"Professional",tn_classic:"Classic",tn_modern:"Modern",tn_creative:"Creative",tn_simple:"Simple (ATS)",
+dlT:"Download your CV as a PDF",dlLocked:"Download unlocks after payment. The preview stays free.",stepsT:"How it works",
+st1:"Send {price} by Mobile Money to one of these numbers.",st2:"Send proof of payment (a screenshot or the transaction number) with your name to one of these contacts.",st3:"When the payment is checked, you get a code. Type it here.",
+contactT:"Contacts",code:"Your code",unlock:"Unlock",badCode:"Wrong code. Check it and try again.",unlocked:"Payment checked. You can download your CV.",dlBtn:"Download PDF",dlBusy:"Creating the PDF…",dlSaved:"PDF saved",dlFail:"Download failed. Try again.",dlNone:"Download is not available here. Open the site in a browser."},
+es:{h1:"Crea tu CV <mark>paso a paso</mark>",lead:"Rellena los campos y lee los consejos: tu CV se crea ante tus ojos. Ves el resultado gratis. Solo pagas para descargar el PDF.",free:"Vista previa gratis",tplL:"Elige tu modelo",
+tn_student:"Estudiante",tn_first:"Primer empleo",tn_pro:"Profesional",tn_classic:"Clásico",tn_modern:"Moderno",tn_creative:"Creativo",tn_simple:"Simple (ATS)",
+dlT:"Descarga tu CV en PDF",dlLocked:"La descarga se desbloquea tras el pago. La vista previa sigue siendo gratis.",stepsT:"Cómo hacerlo",
+st1:"Envía {price} por Mobile Money a uno de estos números.",st2:"Envía el comprobante de pago (captura o número de transacción) con tu nombre a uno de estos contactos.",st3:"Cuando se verifique el pago recibirás un código. Escríbelo aquí.",
+contactT:"Contactos",code:"Tu código",unlock:"Desbloquear",badCode:"Código incorrecto. Revísalo e inténtalo de nuevo.",unlocked:"Pago verificado. Ya puedes descargar tu CV.",dlBtn:"Descargar PDF",dlBusy:"Creando el PDF…",dlSaved:"PDF guardado",dlFail:"La descarga falló. Inténtalo de nuevo.",dlNone:"La descarga no está disponible aquí. Abre el sitio en un navegador."},
+pt:{h1:"Cria o teu CV <mark>passo a passo</mark>",lead:"Preenche os campos e lê as dicas: o teu CV constrói-se à tua frente. Vês o resultado de graça. Só pagas para descarregar o PDF.",free:"Pré-visualização grátis",tplL:"Escolhe o teu modelo",
+tn_student:"Estudante",tn_first:"Primeiro emprego",tn_pro:"Profissional",tn_classic:"Clássico",tn_modern:"Moderno",tn_creative:"Criativo",tn_simple:"Simples (ATS)",
+dlT:"Descarrega o teu CV em PDF",dlLocked:"O download é desbloqueado após o pagamento. A pré-visualização continua grátis.",stepsT:"Como fazer",
+st1:"Envia {price} por Mobile Money para um destes números.",st2:"Envia o comprovativo de pagamento (captura de ecrã ou número da transação) com o teu nome para um destes contactos.",st3:"Quando o pagamento for verificado, recebes um código. Escreve-o aqui.",
+contactT:"Contactos",code:"O teu código",unlock:"Desbloquear",badCode:"Código errado. Verifica e tenta de novo.",unlocked:"Pagamento verificado. Já podes descarregar o teu CV.",dlBtn:"Descarregar PDF",dlBusy:"A criar o PDF…",dlSaved:"PDF guardado",dlFail:"O download falhou. Tenta de novo.",dlNone:"O download não está disponível aqui. Abre o site num navegador."},
+ar:{h1:"أنشئ سيرتك الذاتية <mark>خطوة بخطوة</mark>",lead:"املأ الخانات واقرأ النصائح وستُبنى سيرتك أمام عينيك. ترى النتيجة مجانًا، ولا تدفع إلا لتنزيل ملف PDF.",free:"معاينة مجانية",tplL:"اختر قالبك",
+tn_student:"طالب",tn_first:"أول وظيفة",tn_pro:"احترافي",tn_classic:"كلاسيكي",tn_modern:"عصري",tn_creative:"إبداعي",tn_simple:"بسيط (ATS)",
+dlT:"نزّل سيرتك الذاتية بصيغة PDF",dlLocked:"يُفتح التنزيل بعد الدفع. تبقى المعاينة مجانية.",stepsT:"الخطوات",
+st1:"أرسل {price} عبر الموبايل موني إلى أحد هذه الأرقام.",st2:"أرسل إثبات الدفع (لقطة شاشة أو رقم العملية) مع اسمك إلى إحدى جهات الاتصال هذه.",st3:"بعد التحقق من الدفع تحصل على رمز. اكتبه هنا.",
+contactT:"جهات الاتصال",code:"رمزك",unlock:"فتح",badCode:"الرمز خاطئ. تحقق وأعد المحاولة.",unlocked:"تم التحقق من الدفع. يمكنك تنزيل سيرتك.",dlBtn:"تنزيل PDF",dlBusy:"جارٍ إنشاء الملف…",dlSaved:"تم حفظ الملف",dlFail:"فشل التنزيل. أعد المحاولة.",dlNone:"التنزيل غير متاح هنا. افتح الموقع في متصفح."},
+sw:{h1:"Tengeneza wasifu wako <mark>hatua kwa hatua</mark>",lead:"Jaza visanduku na usome ushauri: wasifu wako unajengwa mbele ya macho yako. Unaona matokeo bure. Unalipa tu ili kupakua PDF.",free:"Mwonekano wa bure",tplL:"Chagua muundo wako",
+tn_student:"Mwanafunzi",tn_first:"Kazi ya kwanza",tn_pro:"Kitaaluma",tn_classic:"Kawaida",tn_modern:"Kisasa",tn_creative:"Ubunifu",tn_simple:"Rahisi (ATS)",
+dlT:"Pakua wasifu wako kama PDF",dlLocked:"Kupakua kunafunguka baada ya malipo. Mwonekano unabaki bure.",stepsT:"Jinsi ya kufanya",
+st1:"Tuma {price} kwa Mobile Money kwa mojawapo ya namba hizi.",st2:"Tuma uthibitisho wa malipo (picha ya skrini au namba ya muamala) pamoja na jina lako kwa mojawapo ya mawasiliano haya.",st3:"Malipo yakishathibitishwa, unapata msimbo. Uandike hapa.",
+contactT:"Mawasiliano",code:"Msimbo wako",unlock:"Fungua",badCode:"Msimbo si sahihi. Angalia na ujaribu tena.",unlocked:"Malipo yamethibitishwa. Unaweza kupakua wasifu wako.",dlBtn:"Pakua PDF",dlBusy:"Inatengeneza PDF…",dlSaved:"PDF imehifadhiwa",dlFail:"Kupakua kumeshindwa. Jaribu tena.",dlNone:"Kupakua hakupatikani hapa. Fungua tovuti kwenye kivinjari."},
+zh:{h1:"一步一步<mark>制作简历</mark>",lead:"填写空格并阅读提示，简历会在你眼前生成。预览免费，只有下载 PDF 才需要付费。",free:"免费预览",tplL:"选择模板",
+tn_student:"学生",tn_first:"首份工作",tn_pro:"专业",tn_classic:"经典",tn_modern:"现代",tn_creative:"创意",tn_simple:"简洁（ATS）",
+dlT:"下载 PDF 简历",dlLocked:"付款后才能下载。预览一直免费。",stepsT:"操作步骤",
+st1:"通过 Mobile Money 向下列任一号码支付 {price}。",st2:"把付款凭证（截图或交易号）连同你的姓名发给下列任一联系方式。",st3:"付款核实后你会收到一个代码，请在这里输入。",
+contactT:"联系方式",code:"你的代码",unlock:"解锁",badCode:"代码错误，请检查后重试。",unlocked:"付款已核实，你可以下载简历了。",dlBtn:"下载 PDF",dlBusy:"正在生成 PDF…",dlSaved:"PDF 已保存",dlFail:"下载失败，请重试。",dlNone:"此处无法下载，请在浏览器中打开本站。"},
+yo:{h1:"Ṣe CV rẹ <mark>ní ìgbésẹ̀ kọ̀ọ̀kan</mark>",lead:"Kún àwọn àpótí náà kí o sì ka àwọn ìmọ̀ràn: CV rẹ yóò hàn níwájú rẹ. O lè rí i lọ́fẹ̀ẹ́. O máa sanwó nìkan láti gba PDF.",free:"Àyẹ̀wò ọ̀fẹ́",tplL:"Yan àwòṣe rẹ",
+tn_student:"Akẹ́kọ̀ọ́",tn_first:"Iṣẹ́ àkọ́kọ́",tn_pro:"Onímọ̀ iṣẹ́",tn_classic:"Àtijọ́",tn_modern:"Òde òní",tn_creative:"Àtinúdá",tn_simple:"Rọrùn (ATS)",
+dlT:"Gba CV rẹ ní PDF",dlLocked:"Ìgbàwọlé ń ṣí lẹ́yìn ìsanwó. Àyẹ̀wò wà lọ́fẹ̀ẹ́.",stepsT:"Bí a ṣe ń ṣe é",
+st1:"Fi {price} ránṣẹ́ nípasẹ̀ Mobile Money sí ọ̀kan nínú àwọn nọ́ńbà wọ̀nyí.",st2:"Fi ẹ̀rí ìsanwó (àwòrán ojú-ìwé tàbí nọ́ńbà ìṣòwò) pẹ̀lú orúkọ rẹ ránṣẹ́ sí ọ̀kan nínú àwọn ọ̀nà ìbáraẹnisọ̀rọ̀ wọ̀nyí.",st3:"Nígbà tí a bá ṣàyẹ̀wò ìsanwó, wàá gba kóòdù. Kọ ọ́ síbí.",
+contactT:"Ìbáraẹnisọ̀rọ̀",code:"Kóòdù rẹ",unlock:"Ṣí i",badCode:"Kóòdù kò tọ́. Ṣàyẹ̀wò, kí o tún gbìyànjú.",unlocked:"A ti ṣàyẹ̀wò ìsanwó. O lè gba CV rẹ.",dlBtn:"Gba PDF",dlBusy:"Ń ṣe PDF…",dlSaved:"A ti fi PDF pamọ́",dlFail:"Gbígba kùnà. Tún gbìyànjú.",dlNone:"Gbígba kò sí níbí. Ṣí ojú-òpó nínú aṣàwárí."}
+};
+for(var k in T2){Object.assign(T[k],T2[k])}
+
+var T3={
+fr:{whoT:"Tu es :",whoS:"Étudiant(e)",whoO:"Autre personne",proofS:"Étudiant(e) : joins aussi une photo de ta carte d'étudiant."},
+en:{whoT:"You are:",whoS:"Student",whoO:"Someone else",proofS:"Students: also include a photo of your student card."},
+es:{whoT:"Eres:",whoS:"Estudiante",whoO:"Otra persona",proofS:"Estudiantes: adjunta también una foto de tu carné de estudiante."},
+pt:{whoT:"Tu és:",whoS:"Estudante",whoO:"Outra pessoa",proofS:"Estudantes: junta também uma foto do teu cartão de estudante."},
+ar:{whoT:"أنت:",whoS:"طالب",whoO:"شخص آخر",proofS:"الطلاب: أرفقوا أيضًا صورة لبطاقة الطالب."},
+sw:{whoT:"Wewe ni:",whoS:"Mwanafunzi",whoO:"Mtu mwingine",proofS:"Wanafunzi: tuma pia picha ya kitambulisho chako cha mwanafunzi."},
+zh:{whoT:"你是：",whoS:"学生",whoO:"其他人",proofS:"学生：请同时附上学生证照片。"},
+yo:{whoT:"Ìwọ jẹ́:",whoS:"Akẹ́kọ̀ọ́",whoO:"Ẹlòmíràn",proofS:"Akẹ́kọ̀ọ́: fi fọ́tò káàdì akẹ́kọ̀ọ́ rẹ kún un pẹ̀lú."}
+};
+for(var k3 in T3){Object.assign(T[k3],T3[k3])}
+var T4={
+fr:{usedCode:"Ce code a déjà été utilisé. Pour un autre CV, il faut un nouveau code."},
+en:{usedCode:"This code has already been used. For another CV you need a new code."},
+es:{usedCode:"Este código ya se usó. Para otro CV necesitas un código nuevo."},
+pt:{usedCode:"Este código já foi usado. Para outro CV precisas de um código novo."},
+ar:{usedCode:"تم استخدام هذا الرمز من قبل. لسيرة ذاتية أخرى تحتاج إلى رمز جديد."},
+sw:{usedCode:"Msimbo huu umeshatumika. Kwa wasifu mwingine unahitaji msimbo mpya."},
+zh:{usedCode:"此代码已使用过。下载另一份简历需要新的代码。"},
+yo:{usedCode:"A ti lo kóòdù yìí tẹ́lẹ̀. Fún CV mìíràn, o nílò kóòdù tuntun."}
+};
+for(var k4 in T4){Object.assign(T[k4],T4[k4])}
+
+var T5={
+fr:{payHelp:"Pour savoir comment payer, écris-moi sur WhatsApp, Facebook ou Instagram.",payNote:"Ne donne jamais ton code secret Mobile Money à personne.",st2:"Envoie la preuve du paiement (capture d'écran ou numéro de transaction) avec ton nom, sur WhatsApp, Facebook ou Instagram.",waBtn:"Ouvrir WhatsApp",rule:"Un code donne 2 téléchargements, valables 1 mois à partir du premier téléchargement.",left:"Téléchargements restants : {n}, jusqu'au {date}.",leftNew:"Tu as {n} téléchargement(s) avec ce code, valable(s) 1 mois à partir du premier téléchargement.",expCode:"Ce code a expiré (plus d'un mois). Il faut un nouveau code."},
+en:{payHelp:"To find out how to pay, message me on WhatsApp, Facebook or Instagram.",payNote:"Never give your Mobile Money secret code to anyone.",st2:"Send proof of payment (a screenshot or the transaction number) with your name on WhatsApp, Facebook or Instagram.",waBtn:"Open WhatsApp",rule:"One code gives 2 downloads, valid for 1 month from the first download.",left:"Downloads left: {n}, until {date}.",leftNew:"You have {n} download(s) with this code, valid for 1 month from the first download.",expCode:"This code has expired (more than a month). You need a new code."},
+es:{payHelp:"Para saber cómo pagar, escríbeme por WhatsApp, Facebook o Instagram.",payNote:"Nunca des tu código secreto de Mobile Money a nadie.",st2:"Envía el comprobante de pago (captura o número de transacción) con tu nombre por WhatsApp, Facebook o Instagram.",waBtn:"Abrir WhatsApp",rule:"Un código da 2 descargas, válidas 1 mes desde la primera descarga.",left:"Descargas restantes: {n}, hasta el {date}.",leftNew:"Tienes {n} descarga(s) con este código, válidas 1 mes desde la primera descarga.",expCode:"Este código ha caducado (más de un mes). Necesitas un código nuevo."},
+pt:{payHelp:"Para saber como pagar, escreve-me no WhatsApp, Facebook ou Instagram.",payNote:"Nunca dês o teu código secreto do Mobile Money a ninguém.",st2:"Envia o comprovativo de pagamento (captura de ecrã ou número da transação) com o teu nome pelo WhatsApp, Facebook ou Instagram.",waBtn:"Abrir WhatsApp",rule:"Um código dá 2 downloads, válidos 1 mês desde o primeiro download.",left:"Downloads restantes: {n}, até {date}.",leftNew:"Tens {n} download(s) com este código, válidos 1 mês desde o primeiro download.",expCode:"Este código expirou (mais de um mês). Precisas de um código novo."},
+ar:{payHelp:"لمعرفة طريقة الدفع، راسلني على واتساب أو فيسبوك أو إنستغرام.",payNote:"لا تعطِ رمزك السري للموبايل موني لأي شخص.",st2:"أرسل إثبات الدفع (لقطة شاشة أو رقم العملية) مع اسمك عبر واتساب أو فيسبوك أو إنستغرام.",waBtn:"فتح واتساب",rule:"الرمز الواحد يتيح تنزيلين، صالحين لمدة شهر من أول تنزيل.",left:"عدد التنزيلات المتبقية: {n}، حتى {date}.",leftNew:"عدد التنزيلات المتاحة بهذا الرمز: {n}، وهي صالحة لمدة شهر ابتداءً من أول تنزيل.",expCode:"انتهت صلاحية هذا الرمز (أكثر من شهر). تحتاج إلى رمز جديد."},
+sw:{payHelp:"Ili kujua jinsi ya kulipa, niandikie kwenye WhatsApp, Facebook au Instagram.",payNote:"Usimpe mtu yeyote namba yako ya siri ya Mobile Money.",st2:"Tuma uthibitisho wa malipo (picha ya skrini au namba ya muamala) pamoja na jina lako kwenye WhatsApp, Facebook au Instagram.",waBtn:"Fungua WhatsApp",rule:"Msimbo mmoja unatoa upakuaji 2, halali kwa mwezi 1 tangu upakuaji wa kwanza.",left:"Upakuaji uliobaki: {n}, hadi {date}.",leftNew:"Una upakuaji {n} kwa msimbo huu, halali kwa mwezi 1 tangu upakuaji wa kwanza.",expCode:"Msimbo huu umeisha muda (zaidi ya mwezi). Unahitaji msimbo mpya."},
+zh:{payHelp:"想了解如何付款，请在 WhatsApp、Facebook 或 Instagram 上联系我。",payNote:"切勿向任何人透露你的 Mobile Money 密码。",st2:"通过 WhatsApp、Facebook 或 Instagram 把付款凭证（截图或交易号）连同你的姓名发给我。",waBtn:"打开 WhatsApp",rule:"一个代码可下载 2 次，自首次下载起 1 个月内有效。",left:"剩余下载次数：{n}，有效期至 {date}。",leftNew:"此代码可下载 {n} 次，自首次下载起 1 个月内有效。",expCode:"此代码已过期（超过一个月）。需要新的代码。"},
+yo:{payHelp:"Láti mọ bí a ṣe ń sanwó, kọ̀wé sí mi lórí WhatsApp, Facebook tàbí Instagram.",payNote:"Má ṣe fún ẹnikẹ́ni ní kóòdù àṣírí Mobile Money rẹ.",st2:"Fi ẹ̀rí ìsanwó (àwòrán ojú-ìwé tàbí nọ́ńbà ìṣòwò) pẹ̀lú orúkọ rẹ ránṣẹ́ lórí WhatsApp, Facebook tàbí Instagram.",waBtn:"Ṣí WhatsApp",rule:"Kóòdù kan ń fún ni ìgbàwọlé méjì, tó wúlò fún oṣù 1 láti ìgbàwọlé àkọ́kọ́.",left:"Ìgbàwọlé tó ṣẹ́kù: {n}, títí di {date}.",leftNew:"O ní ìgbàwọlé {n} pẹ̀lú kóòdù yìí, tó wúlò fún oṣù 1 láti ìgbàwọlé àkọ́kọ́.",expCode:"Kóòdù yìí ti parí (ó ju oṣù kan lọ). O nílò kóòdù tuntun."}
+};
+for(var k5 in T5){Object.assign(T[k5],T5[k5])}
+
+var HASHES=["354102654fba47a762ae1a07cc3afc7114f6d184957cf25223f08427cf7d6040", "2088a9a690532532ae2df639621be33231929b9d9ab9dd879570e25b3075403d", "45e551edf8280ec2a57de9cede204bdb170b59a9f2e389f0236f9d28c9e1860d", "e520c2be82092fd4cf71555119173e0b82fa155d3ce5cd5f5594a7201fa2568f", "36ac2520c04219eb95f08a888af7510922a9226eaec155698e4e8ad4fd440af0", "f441ed649d1d5c567db9de0741295379180886fddb1fdcf4b1ef7c625e07db77", "c7f37fcf4bcc5d6be9d4390a403d8a28a74a7a4df4f3d5ed7d825471b0729e13", "2ae0d6d5e43f501219a9512aa35a4c5dff41c614b5ff8ee1c99610b39d6a2e4b", "764947f73e7b2e692cf13b76d297221321722cba5214dba29ac97763b4651da8", "5331dbf31056d0dde9ec84ffd7321749ef0ee581eff9b07c776c2b36c8aac22f", "402775f3f0d9d4568379fd35cafe38f7bf42f1d58f787c5e4468d1d09288a97c", "7af93814cad4a367087a61a52635f145eee52f6d34ebb0e3efcdefc454ccb62f", "5ec4afe3484b6eb5d520a5565b26543f75fb1df67f044aa16ff1ca3d220c6910", "1f7a38ff9d94f55d8ded129c8d172ba6cbdc4675f4c5219e7c9cfb16eac0177b", "56a38a1203a23dee627f109a083bc4ed126cea5ec8b6f45e30b6cbddd6957939", "a04d3eff99f2858e546d6db4e18a1ca23bef7575135fc55e40e3cd1ea8bed0ec", "b73e42010c01210178b16da541bf423ef7243346f9c763d2d7f0a197396f1ec8", "4e86e184a1bd8254a5f9cdd6ea2be7b449c766e13e2bce7bd799560a65417266", "136d2ddff06da7a96b37385bd596a64b3c7db6ffd7d94509109fd44bbfd9e6f4", "b10f0026615effeed4a1a2af437551c82573a228401f4ef711161d584453f908", "d8823d15d9c7ea5cadf4e77afc700cb6530c984ecacc50f3fe3a2a7dee4fe99c", "0e063c500362d01bdd2cc8c69cb58578581779c80e131ae153e2044b0ef8e310", "e2196ddf6413b0400804c2b27b5fd49c7717da3145427950ab2d72a5063ced2c", "0283a6420ae1970f1dd6194b930b7170c6788d3fd7b32af14629ca4f5abfecc8", "4f024a137bd5cc928fdb9333e81c281fef6a55d8ab19e16b5ec552c5f19e9993", "76bb92230d9b12295c32c8e6508c6fc2004a6f3e7d0376d1055c4d48a35aad2a", "d9f87df917587d755236dae8ab32a23e11eeb35983aeda102156f4f6afb41dbd", "0359aa54f79132e8241029eda24b14f050646c2e2e32e52e5b9777d82389efe3", "f186269fbf1d02fc010a493e89e3b75c474c67b9d2f25394e183cc9000d2fcf8", "a2d07ec4e5664521f34b2b69417d734982f4cdbfd2d13d890061557e0297ff4d", "15f9088d1da471b8aa7bf14f896e6ecb1ef6d01af9176ee829402f6b0d683c3f", "3e451e67d1cc55c9c43de6cf33479f8787eaaab59478b45a3ad50f78488015e1", "b891771b51aa554fd6fd46721d019fe33aca841390124f6adad353033f495531", "a304159bc2652c4d16f564954c818e2b6e5a43facf8ed40ace26fd4b4ca3f795", "4f294ba218390c791a39a1183c3f40a8bb8adfe1fac35f1d6017c42edec56b74", "7d18bc680e332e09527a341d2cf4377dba96723f88595fbbe1a9c57df8d8bd8c", "b48c7d9db527573a63dd55bc4e93f128e170e7ec06f65eacdb879addc8ad377d", "547597893dc9578815e0eae863d1f6f70f9874ad3d32bcee22b8180e99d025f0", "e6e9b7122be0c12b33bded7811716d8374e8d6e49335ce9a60d439bf4cbaf6a1", "0d69bbc20f5600eb39209c136c13144737a8827cd880b16c9e9cfe1bfe909536", "4de625c4b33da9dba55312d31894446e5fb07567f1036681469da4909330792b", "2e8915ff45b755e618ea5443adb40eebfd9532a86a32b899155b3fb2aadce9ba", "154d902e22df6e271ba5a371e5e2af099694d2e3de15287c5a9e7ac4e9611e13", "05254000cdecbe6072626a99340800053c3d7659221b0a7045a26d7bc9ddfc12", "a5ba04aac1b6c81be52f669a613c19adb5bf15813891cfc5be30f0938721ad9f", "ca0760add72b887f5a6bee20304621fc7eea6e0b0f58cbad01c555d50959cef2", "f7a92bbb0bc7ea05fc6e419453b2bbba9ca9c4744a97992b1748f67e06786654", "49182ad9fe2c56b1c524d9225f3df4cad4ab0d4cc5228201893b638f38de0fe2", "6a979522b53ba2038d3972a4f3287c1352a4115b8ec81e09536d08edef929752", "f284f0cf3d3b7872b762d1c3b064943f1ebf86ec56b3cfd0f700610005f3851a", "42f9a1f6f3cf3a335b7abb4c3911b1fc533d9a5451890d4807ed5e4ad74eac39", "6cdc55d5da47c07ce32f7e708bf3257424096115ea0cc4575008d6d3905828c6", "5d22d2feb295b972923a08a558d13e131bc4aacc96ab310e996271b5657586ba", "14ec4a5e281a77eb6643e2a3b6958d9530a9f9841afa1e240b2b90668193c391", "d7c338f6f87762e715f0cb66966b7aecad085d37931f1bee9d56f0ce09415778", "d49a5702b11c61091519bab6948e975bf2ff8b9ba5b0d2919714ae6dad3f0d5d", "d906bd7731172b4d781ef82c15066b101083e6d8675f71a8b82d47ce1a25595c", "ffcdda7d5b2096dd4b9888a7f731d7e48cba2d8e9246b463f7b05b3a0e4d6e5d", "c4fb20cf26215b45f1c456a36ae5c53f0f95765f11adde2ddb2cae9e52a76ec9", "f4dbbb37fe34af1f836fff6706522bb7b0a2c741f55ee2e83c43ef5c91f0b8d3", "35889ceb11e8d9f333f7c6d976f0bec66051126fe890bf16bd46e7c3d8a3de45", "97814ee46b150ad43fb49f68ea011165cf13de457348d50775ff130d84751c72", "ad859e8084957e61a08ba90d0558da459866c2c2b13e8b53cac56e41297104d0", "6c7755f1902caa631fbf71155e1606462580f520b3790f5ed35133482e91b472", "987ffb633366baa95113859deb95cdc2989222e5db5eacc798013a2fbf8ce3f0", "509e448f3c169a9dc1d996baa3f98ce9775cd1855b155073e54d2023a50e03b0", "69d6267487bdab04f749769d07f686cbc59653838dd36be0986036f7ed5abb0b", "31af927da36a0811982a23b7f6b2362e9880010f8675aa779ad1dacfae0c56e9", "fd693747768cfff0894ef65e9a6ad976f2624be934d4d7fb9385673afecbca5b", "395432f00cb7f7177f0e21bf9014fca78c624b97e110f0b659212476d3d4a9aa", "4f4c12d43458fa4045aef6b6bbbc20b542d71076e8287239a03794f468b5edab", "b723bace065a6b4b7f6d2e5d46f08f14ffd402b946e9d5f508a8b97830657d27", "57c1e6f1e82e2bad353c548c456b5429350cfcc6c67ea13af3f22890b502db66", "9811c4cc8ac16fdeee3fc8683bb242bafb9101451dfe69d02e67fb01d767bd40", "257c6fa1ff00cccd3a4f049da4f24dd7bcfa50367b69959fa2fafa17f6cd51f6", "b4fd5673be6c39713203b56fc1be2791dfbaec35f116850e45e5c983cbe24d0c", "264b884da2eb41ca691cc7a53b68dae4d43a7ccf1026d249a650f9bf0114f4e2", "2a70e8107617e94bed294e5c42109e35c7931e050d64dbbca55564e5341dbcf6", "f18092f2dc505dfb321679214b1d7c2bc836c7dad3bb41c75b2e020227cbb7aa", "119ebae0e318f352084b6e5af74559e45523870e593d35656764197b030e0931", "82fd7e225f1fb969d37828f5df1c5f651d4d039ff713c4fe054b36441dc3d0af", "5e8a4efb991b3b4921d734db21d7b8868e021517e97b0aa7ec12511e87c1d21e", "785d6bbecce62423b70b0365ba1cbc119647f4048a444e6e2a729492732af3ee", "3a8ab979da1385eb4b89ef824bc876512e8488c1e19dfbab03eb790574a97b7b", "d70f1fe68c3ee15c8da5ba668e53027028e7d34c89b04934a76e182ea7973f61", "984df6f49c8c89ce88438825d2cf14b381f150d5d7bf9e3981a4d4e67392de26", "b85fab6dc293f11d75d77f08de859b0ff28dba2a1e2317e6fd9608892a508e3d", "3ac9aa0003bb3a4884715b8900b17227ef7e30f7dfbe7503fc0fec10e93388e5", "78fcdf1d99365d77e474b2a73b84970f0e4b318daad07b738191dd009460522f", "baceb691b67568f17dc57817bbe031db88fc7a2c23c7435b0ba376c74d889bac", "a274c6241ad7f77d67941318d0273e970b96803783aa3c227b3c317f5c3be2a3", "2ab9b13a43baf2a78ef09a92cfd41ae2e6c96ef7915c1dca997daf947f2eefb2", "d92efa46eceb15eff840b178dc2cef05b268b4b1f58aef9edfd900b0deb41b0a", "c67e33dde8a92b14fb33fc564423516fb859c02e44493777ef6fbf7cc23ef810", "a0e8571849c9b9b6e1f14ee33aa40f761a504fe77551694c7810ff51e94392d4", "ecaead34a471f06201be54110478ac40162df54c5ba752aabc04e6684a0c9708", "347499bb7eafc9c3567f7629fe04b500e8b8cd03d5c33bb2e8c0441a81a8381e", "6c3e3d187d47d0a8389c2dfe978929dc4192492e86f175a0132f8b258af5302b", "1f8a1febc799091fcaeab05b3e0843e630e03b0d8aa34df79cf5bad95811e16c", "013bc0fdfb0e278c897e60d3960ba2b1f911c0d58969bb9e75db8962e77e83a1"];
+
+var LANGS=[["fr","Français"],["en","English"],["es","Español"],["pt","Português"],["ar","العربية"],["sw","Kiswahili"],["zh","中文"],["yo","Yorùbá"]];
+/* À MODIFIER : coordonnées de paiement du propriétaire du site. */
+var PRICES={student:"500 FCFA",other:"1000 FCFA"}; /* À MODIFIER : prix du téléchargement. */
+var who="student";
+var PAY={name:"LICS (Christian LOKOSSOU)",methods:[["MTN MoMo","01 46 03 46 67"],["Moov Money","01 99 76 12 32"],["Celtiis Cash","01 49 73 76 78"]]};
+var EX={name:"Awa Dossou",title:"Assistante administrative",phone:"+229 01 00 00 00 00",email:"awa.dossou@exemple.com",city:"Cotonou, Bénin",photo:"",
+summary:"Étudiante sérieuse et organisée, à l'aise avec l'ordinateur et le contact avec le public. Je cherche un stage ou un premier emploi en administration pour apprendre et être utile.",
+exp:[{role:"Stagiaire accueil",org:"Mairie de Godomey",period:"Juillet – août 2025",desc:"Accueil et orientation du public\nClassement et saisie de dossiers sur ordinateur"},
+{role:"Bénévole, aide aux devoirs",org:"Association du quartier",period:"2024 – 2025",desc:"Suivi de 8 élèves de primaire chaque samedi"}],
+edu:[{deg:"Licence 2, Gestion",school:"Université d'Abomey-Calavi",period:"2024 – 2026"},{deg:"Baccalauréat série G2",school:"Lycée de Godomey",period:"2023"}],
+skills:"Word, Excel, Saisie rapide, Accueil, Travail en équipe",langs:"Français (courant), Fon (langue maternelle), Anglais (bases)",interests:"Lecture, Football, Bénévolat"};
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var S=clone(EX), tpl="classic", lang="fr", zi=0, hc=false, ZS=[1,1.15,1.3,1.5];
+try{var sv=localStorage.getItem("cvfacile2");if(sv){var o=JSON.parse(sv);if(o&&o.d){S=o.d;tpl=o.t||tpl;lang=o.l||lang;zi=o.z||0;hc=!!o.h}}else{var nl=(navigator.language||"fr").slice(0,2);if(T[nl])lang=nl}}catch(e){}
+function $(i){return document.getElementById(i)}
+function tr(k){return (T[lang]&&T[lang][k])||T.fr[k]||""}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function save(){try{localStorage.setItem("cvfacile2",JSON.stringify({d:S,t:tpl,l:lang,z:zi,h:hc}))}catch(e){}}
+function list(s){return String(s||"").split(",").map(function(x){return x.trim()}).filter(Boolean)}
+function ph(v,t){return v?esc(v):'<span class="ph">'+esc(t)+'</span>'}
+function items(arr,mk){return arr.filter(function(x){return Object.keys(x).some(function(k){return x[k]})}).map(mk).join("")}
+function expHtml(){return items(S.exp,function(x){return '<div class="e"><div class="h"><span>'+esc(x.role)+'</span><span>'+esc(x.period)+'</span></div><div class="o">'+esc(x.org)+'</div>'+(x.desc?'<p>'+esc(x.desc)+'</p>':'')+'</div>'})}
+function eduHtml(){return items(S.edu,function(x){return '<div class="e"><div class="h"><span>'+esc(x.deg)+'</span><span>'+esc(x.period)+'</span></div><div class="o">'+esc(x.school)+'</div></div>'})}
+function chips(s){var l=list(s);return l.length?'<div class="chips">'+l.map(function(c){return'<span>'+esc(c)+'</span>'}).join("")+'</div>':""}
+function sec(t,h){return h?'<h2>'+t+'</h2>'+h:""}
+var TPLS=["student","first","pro","classic","modern","creative","simple"];
+var ORD={student:["p","edu","exp","sk","lg","in"],first:["p","sk","edu","exp","lg","in"],pro:["p","exp","sk","edu","lg","in"],classic:["p","exp","edu","sk","lg","in"],creative:["p","exp","edu","sk","lg","in"],simple:["p","exp","edu","sk","lg","in"]};
+function render(){
+  if(TPLS.indexOf(tpl)<0)tpl="classic";
+  var head='<div class="nm">'+ph(S.name,tr("yourName"))+'</div><div class="tt">'+ph(S.title,tr("yourTitle"))+'</div>';
+  var ct=[S.phone,S.email,S.city].filter(Boolean).map(function(c){return'<span>'+esc(c)+'</span>'}).join("");
+  var sum=S.summary?'<p style="margin:0;white-space:pre-line">'+esc(S.summary)+'</p>':"";
+  var img=S.photo?'<img class="ph1" src="'+S.photo+'" alt="">':"";
+  var html;
+  if(tpl==="modern"){
+    html='<div class="sheet modern t-modern"><div class="l">'+img+head+'<h2>'+tr("hContact")+'</h2><div class="ct">'+ct+'</div>'+sec(tr("hSkills"),chips(S.skills))+sec(tr("hLang"),chips(S.langs))+sec(tr("hInt"),chips(S.interests))+'</div><div class="r">'+sec(tr("hProfile"),sum).replace(/^<h2>/,'<h2 style="margin-top:0">')+sec(tr("hExp"),expHtml())+sec(tr("hEdu"),eduHtml())+'</div></div>';
+  }else{
+    var parts={p:function(){return sec(tr("hProfile"),sum)},exp:function(){return sec(tr("hExp"),expHtml())},edu:function(){return sec(tr("hEdu"),eduHtml())},sk:function(){return sec(tr("hSkills"),chips(S.skills))},lg:function(){return sec(tr("hLang"),chips(S.langs))},"in":function(){return sec(tr("hInt"),chips(S.interests))}};
+    html='<div class="sheet t-'+tpl+'"><div class="top"><div>'+head+'<div class="ct">'+ct+'</div></div>'+(tpl==="simple"?"":img)+'</div>'+ORD[tpl].map(function(k){return parts[k]()}).join("")+'</div>';
+  }
+  $("sheet").innerHTML=html;
+  document.querySelectorAll("[data-tpl]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.tpl===tpl)});
+  $("tplSeg").setAttribute("aria-label",tr("tplL"));
+  save();
+}
+function tplUI(){
+  var b=$("tplSeg");b.innerHTML="";
+  TPLS.forEach(function(id){var x=document.createElement("button");x.type="button";x.className="btn";x.dataset.tpl=id;x.textContent=tr("tn_"+id);x.onclick=function(){tpl=id;render()};b.appendChild(x)});
+}
+function itemForm(kind,arr,fields){
+  var box=$(kind+"List");box.innerHTML="";
+  arr.forEach(function(it,i){
+    var d=document.createElement("div");d.className="item";
+    d.innerHTML=fields.map(function(f){
+      var id=kind+i+f.k;
+      return '<label><span>'+esc(tr(f.l))+'</span>'+(f.area?'<textarea id="'+id+'" data-k="'+f.k+'" style="min-height:64px"></textarea>':'<input id="'+id+'" data-k="'+f.k+'">')+'</label>';
+    }).join("")+'<button class="btn del" type="button">'+esc(tr("del"))+'</button>';
+    d.querySelectorAll("[data-k]").forEach(function(el){
+      el.value=it[el.dataset.k]||"";
+      el.addEventListener("input",function(){it[el.dataset.k]=el.value;render()});
+    });
+    d.querySelector(".del").addEventListener("click",function(){arr.splice(i,1);itemForm(kind,arr,fields);render()});
+    box.appendChild(d);
+  });
+}
+var EXPF=[{k:"role",l:"role"},{k:"org",l:"org"},{k:"period",l:"period"},{k:"desc",l:"desc",area:1}];
+var EDUF=[{k:"deg",l:"deg"},{k:"school",l:"school"},{k:"period",l:"year"}];
+function photoUI(){
+  var has=!!S.photo,a=$("avatar");
+  a.hidden=!has;$("avatarEmpty").hidden=has;if(has)a.src=S.photo;
+  $("photoDel").hidden=!has;$("photoBtn").textContent=tr(has?"photoChange":"photoAdd");
+}
+function payUI(){
+  var wb=$("who");wb.innerHTML="";
+  [["student","whoS"],["other","whoO"]].forEach(function(w){var x=document.createElement("button");x.type="button";x.className="btn";x.textContent=tr(w[1])+" · "+PRICES[w[0]];x.setAttribute("aria-pressed",who===w[0]);x.onclick=function(){who=w[0];payUI()};wb.appendChild(x)});
+  $("st1").textContent=tr("st1").replace("{price}",PRICES[who]);
+  $("proof").textContent=who==="student"?tr("proofS"):"";
+  $("pays").innerHTML=PAY.methods.map(function(m,i){return'<li><b>'+esc(m[0])+'</b><span class="num">'+esc(m[1])+'</span><button class="btn" data-p="'+i+'" type="button">'+esc(tr("payCopy"))+'</button></li>'}).join("")
+   +'<li><span>'+esc(tr("payHelp"))+'</span></li>';
+  document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){cp(PAY.methods[b.dataset.p][1].replace(/\s/g,""))}});
+  $("contacts").innerHTML='<li><b>WhatsApp</b><span class="num">01 99 76 12 32</span><a class="btn" href="https://wa.me/2290199761232" target="_blank" rel="noopener">'+esc(tr("waBtn"))+'</a></li><li><b>Facebook</b><span class="num">Christian LOKOSSOU</span></li><li><b>Instagram</b><span class="num">Lochrist_1</span></li>';
+}
+function langUI(){
+  var b=$("langs2");b.innerHTML="";
+  LANGS.forEach(function(l){var x=document.createElement("button");x.type="button";x.className="btn";x.lang=l[0];x.textContent=l[1];x.setAttribute("aria-pressed",l[0]===lang);x.onclick=function(){setLang(l[0])};b.appendChild(x)});
+}
+function setLang(l){
+  lang=l;var h=document.documentElement;h.lang=l;h.dir=(l==="ar")?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(function(el){el.innerHTML=tr(el.dataset.i)});
+  $("zm").setAttribute("aria-label",tr("size")+" −");$("zp").setAttribute("aria-label",tr("size")+" +");
+  itemForm("exp",S.exp,EXPF);itemForm("edu",S.edu,EDUF);photoUI();payUI();langUI();tplUI();render();if(typeof dlUI==="function")dlUI();
+}
+function applyView(){
+  document.body.style.setProperty("--z",ZS[zi]);
+  if(hc)document.documentElement.setAttribute("data-hc","1");else document.documentElement.removeAttribute("data-hc");
+  $("hc").setAttribute("aria-pressed",hc);save();
+}
+function build(){
+  document.querySelectorAll("input[data-k],textarea[data-k]").forEach(function(el){
+    if(el.closest(".item"))return;
+    el.value=S[el.dataset.k]||"";
+    if(!el._b){el._b=1;el.addEventListener("input",function(){S[el.dataset.k]=el.value;render()})}
+  });
+  setLang(lang);
+}
+$("addExp").onclick=function(){S.exp.push({role:"",org:"",period:"",desc:""});itemForm("exp",S.exp,EXPF)};
+$("addEdu").onclick=function(){S.edu.push({deg:"",school:"",period:""});itemForm("edu",S.edu,EDUF)};
+$("clear").onclick=function(){S={name:"",title:"",phone:"",email:"",city:"",photo:"",summary:"",exp:[{role:"",org:"",period:"",desc:""}],edu:[{deg:"",school:"",period:""}],skills:"",langs:"",interests:""};build();$("name").focus()};
+$("zm").onclick=function(){zi=Math.max(0,zi-1);applyView()};
+$("zp").onclick=function(){zi=Math.min(ZS.length-1,zi+1);applyView()};
+$("hc").onclick=function(){hc=!hc;applyView()};
+$("langJump").onclick=function(){var s=$("langSec");s.scrollIntoView({block:"center"});s.focus({preventScroll:true})};
+$("photoBtn").onclick=function(){$("photoFile").click()};
+$("photoDel").onclick=function(){S.photo="";photoUI();render()};
+$("photoFile").onchange=function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var fr=new FileReader();
+  fr.onload=function(){var im=new Image();im.onload=function(){
+    var c=document.createElement("canvas");c.width=c.height=320;var s=Math.min(im.width,im.height);
+    c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,320,320);
+    S.photo=c.toDataURL("image/jpeg",.85);photoUI();render()};
+    im.src=fr.result};
+  fr.readAsDataURL(f);this.value="";
+};
+function toast(m){var t=$("toast");t.textContent=m;setTimeout(function(){t.textContent=""},2200)}
+function cp(txt){
+  function fb(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();toast(tr(ok?"copied":"copyFail"))}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(tr("copied"))},fb)}else fb();
+}
+var DLCAP=null;
+try{if(window.claude&&claude.use){claude.use("downloads").then(function(d){DLCAP=d},function(){})}}catch(e){}
+var MAX_DL=2,MAX_DAYS=30; /* À MODIFIER : téléchargements par code, et durée en jours après le premier téléchargement. */
+var unlocked=false,curHash="";
+function store(){try{return JSON.parse(localStorage.getItem("cvfacile_m")||"{}")}catch(e){return{}}}
+function rec(h){var r=store()[h];return(r&&typeof r==="object")?r:{n:0,t:0}}
+function putRec(h,r){var s=store();s[h]=r;try{localStorage.setItem("cvfacile_m",JSON.stringify(s))}catch(e){}}
+function state(h){var r=rec(h);if(r.n>=MAX_DL)return"used";if(r.t&&Date.now()-r.t>MAX_DAYS*86400000)return"expired";return"ok"}
+try{var us=localStorage.getItem("cvfacile_u");if(us&&HASHES.indexOf(us)>=0&&state(us)==="ok"){unlocked=true;curHash=us}}catch(e){}
+function leftUI(){
+  if(!unlocked||!curHash){$("left").textContent="";return}
+  var r=rec(curHash),n=MAX_DL-r.n,txt;
+  if(r.t){var d=new Date(r.t+MAX_DAYS*86400000),ds;try{ds=d.toLocaleDateString(lang==="zh"?"zh-CN":lang)}catch(e){ds=d.toDateString()}txt=tr("left").replace("{n}",n).replace("{date}",ds)}
+  else txt=tr("leftNew").replace("{n}",n);
+  $("left").textContent=txt;
+}
+function dlUI(){$("locked").hidden=unlocked;$("open").hidden=!unlocked;leftUI()}
+function sha(s){
+  if(!(window.crypto&&crypto.subtle))return Promise.reject();
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")});
+}
+$("unlock").onclick=function(){
+  var c=$("code").value.trim().toUpperCase();if(!c){$("code").focus();return}
+  sha("cvfacile|"+c).then(function(h){
+    if(HASHES.indexOf(h)>=0){var st=state(h);if(st==="used"){toast(tr("usedCode"));return}if(st==="expired"){toast(tr("expCode"));return}unlocked=true;curHash=h;try{localStorage.setItem("cvfacile_u",h)}catch(e){}dlUI();toast(tr("unlocked"))}
+    else toast(tr("badCode"))
+  },function(){toast(tr("dlNone"))});
+};
+$("code").addEventListener("keydown",function(e){if(e.key==="Enter")$("unlock").click()});
+function makePdf(){
+  var el=$("sheet").firstElementChild;
+  return html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true}).then(function(cv){
+    var pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),pw=210,ph=297,sh=Math.floor(cv.width*ph/pw);
+    for(var y=0,first=true;y<cv.height;y+=sh){
+      var h=Math.min(sh,cv.height-y),c2=document.createElement("canvas");c2.width=cv.width;c2.height=h;
+      var g=c2.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c2.width,h);g.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+      if(!first)pdf.addPage();first=false;
+      pdf.addImage(c2.toDataURL("image/jpeg",.92),"JPEG",0,0,pw,h*pw/cv.width);
+    }
+    return pdf.output("arraybuffer");
+  });
+}
+$("dlBtn").onclick=function(){
+  if(!unlocked)return;
+  if(state(curHash)!=="ok"){unlocked=false;curHash="";dlUI();toast(tr("expCode"));return}
+  var b=this;b.disabled=true;toast(tr("dlBusy"));
+  var nm=(S.name||"CV").trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"")||"CV";
+  var fname="CV-"+nm+".pdf";
+  makePdf().then(function(buf){
+    if(DLCAP){return DLCAP.save({filename:fname,data:buf})}
+    var u=URL.createObjectURL(new Blob([buf],{type:"application/pdf"})),a=document.createElement("a");
+    a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  }).then(function(){
+    var r=rec(curHash);r.n=(r.n|0)+1;if(!r.t)r.t=Date.now();putRec(curHash,r);
+    if(state(curHash)!=="ok"){unlocked=false;curHash="";try{localStorage.removeItem("cvfacile_u")}catch(e){}$("code").value="";dlUI();toast(tr("dlSaved")+" "+tr("usedCode"))}
+    else{dlUI();toast(tr("dlSaved"))}
+  }).catch(function(e){if(!(e&&e.code==="declined"))toast(tr("dlFail"))}).then(function(){b.disabled=false});
+};
+dlUI();applyView();build();
+})();
+</script>
